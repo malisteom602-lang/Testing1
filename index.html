@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AUB University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">v
+    <style>
+        :root { --navy:#1b2f55; --navy-dark:#14233f; --gold:#c39a31; --bg:#f7f7f7; --link:#1a6fc2; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:#222; }
+
+        header { background:var(--navy); display:flex; align-items:center; justify-content:space-between; padding:24px 20px; border-bottom:2px solid #3a4d73; }
+        .menu-btn { background:none; border:0; cursor:pointer; width:32px; }
+        .menu-btn span { display:block; height:3px; background:#9aa5bb; margin:6px 0; border-radius:2px; }
+        .logo { color:#fff; text-align:center; font-weight:700; font-size:1.5rem; letter-spacing:1px; }
+        .logo small { display:block; font-size:.7rem; letter-spacing:2px; font-weight:600; }
+        .header-right { display:flex; align-items:center; gap:14px; }
+
+        .acleda {
+        height:34px;          
+        width:auto;           
+        object-fit:contain;
+        background:#fff;      
+        padding:4px 8px;
+        border-radius:4px;
+        }
+        
+
+
+        .slider { position:relative; height:320px; overflow:hidden; background:#000; }
+        .slide {
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;        
+            object-position:center;
+            opacity:0;
+            transition:opacity .8s;
+        }
+        .slide.active { opacity:1; }
+
+        .dots { position:absolute; bottom:14px; width:100%; display:flex; justify-content:center; gap:12px; }
+        .dot { width:18px; height:18px; border-radius:50%; background:#666; border:0; cursor:pointer; }
+        .dot.active { background:var(--gold); }
+
+        .title { display:block; width:fit-content; margin:-28px auto 0; position:relative; z-index:2; background:var(--navy); color:#fff; padding:16px 52px; border-radius:4px; font-size:1.4rem; letter-spacing:1px; text-transform:uppercase; }
+        .title.gold { background:var(--gold); margin:0 auto; }
+
+        .services { padding:40px 0 30px; }
+        .row { display:flex; gap:20px; overflow-x:auto; padding:0 20px 14px; scroll-snap-type:x mandatory; }
+        .service { flex:0 0 190px; text-align:center; scroll-snap-align:start; text-decoration:none; }
+        .service .circle { width:188px; height:188px; border-radius:50%; border:2px solid #ddd; display:flex; align-items:center; justify-content:center; font-size:4rem; background:radial-gradient(circle,#3a2a10,#0b0b0b); margin-bottom:14px; }
+        .service:nth-child(2) .circle { background:#9db4cc; }
+        .service:nth-child(3) .circle { background:#c9ccd1; }
+        .service span { color:var(--link); font-size:1.15rem; }
+         @media (min-width:768px) { .slider { height:480px; } .row { justify-content:center; } }
+      .services { text-align: center; padding: 40px 15px; }
+      .services h2 { color: #0f2f5f; font-weight: 700; margin-bottom: 30px; }
+      .svc-grid {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 20px; max-width: 1000px; margin: 0 auto;
+      }
+      .svc-box {
+      flex: 1 1 200px; max-width: 230px;
+      background: #12335f; color: #fff;
+      padding: 30px 15px; border-radius: 18px;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(15, 47, 95, .35);
+      transition: transform .2s, background .2s;
+      }
+      .svc-box:hover { transform: translateY(-6px); background: #1b4a8a; color: #fff; }
+      .svc-box .icon { font-size: 48px; display: block; margin-bottom: 12px; }
+      .svc-box .svc-title { display:block; font-size: 18px; font-weight: 600; }
+       
+      .services { text-align:center; padding:40px 15px; }
+      .services h2 { color:#0f2f5f; font-weight:700; margin-bottom:30px; }
+      .svc-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; max-width:1100px; margin:0 auto; }
+
+      .svc-box {
+      flex:1 1 220px; max-width:260px;
+      display:block; text-decoration:none; color:#fff;
+      border:2px solid #1f5fd1; border-radius:22px; overflow:hidden;
+      background:#12335f;
+      box-shadow:0 6px 16px rgba(15,47,95,.3);
+      transition:transform .2s;
+      }
+      .svc-box:hover { transform:translateY(-6px); color:#fff; }
+
+      .svc-box .photo { display:block; }
+      .svc-box .photo img { width:100%; height:230px; object-fit:cover; display:block; }
+
+      .svc-box .bar {
+      display:flex; align-items:center; gap:12px;
+      background:#0f3a8c; padding:14px 16px; text-align:left; min-height:72px;
+      }
+      .svc-box .bar i { font-size:30px; padding-right:12px; border-right:2px solid rgba(255,255,255,.7); }
+      .svc-box .svc-title { font-size:17px; font-weight:600; line-height:1.2; }
+
+
+          .btn-primary { background-color: #1b2f55; border-color: #1b2f55; }
+      .btn-primary:hover { background-color: #12335f; border-color: #12335f; }
+      .form-label { color: #1b2f55; font-weight: 600; }
+      .form-control:focus, .form-select:focus {
+        border-color: #1b2f55;
+        box-shadow: 0 0 0 .2rem rgba(27, 47, 85, .25);
+      }
+      .form-check-input:checked { background-color: #1b2f55; border-color: #1b2f55; }
+      .input-group-text { background-color: #1b2f55; color: #fff; border-color: #1b2f55; }
+
+
+      .reg-title { text-align:center; color:#1b2f55; font-weight:700; margin:40px 0 16px; }
+      .reg-box {
+        max-width:900px; margin:0 auto 40px; background:#1b2f55;
+        border-radius:16px; padding:28px;
+        box-shadow:0 8px 22px rgba(27,47,85,.35);
+      }
+      .reg-box .form-label, .reg-box .form-check-label { color:#fff; font-weight:600; }
+      .reg-box .form-control:focus, .reg-box .form-select:focus {
+        border-color:#c39a31; box-shadow:0 0 0 .2rem rgba(195,154,49,.35);
+      }
+      .reg-box .form-check-input:checked { background-color:#c39a31; border-color:#c39a31; }
+      .reg-box .input-group-text { background:#c39a31; color:#1b2f55; border-color:#c39a31; font-weight:700; }
+      .reg-box .invalid-feedback { color:#ffb4b4; }
+      .reg-box .valid-feedback { color:#8ff0b0; }
+      .btn-aub { background:#c39a31; color:#1b2f55; border:0; padding:10px 28px; border-radius:8px; font-weight:700; }
+      .btn-aub:hover { background:#d8ad3d; color:#1b2f55; }
+          </style>
+
+
+
+
+  </head>
+
+
+
+
+  <body>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+        
+
+            <header>
+            <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+            <div class="logo">AUB<small>UNIVERSITY</small></div>
+            
+            <div class="header-right">
+            <img class="acleda" src="https://i.pinimg.com/736x/f4/f0/a5/f4f0a59e3ce3e0eda9ad75378e4e3729.jpg" alt="ACLEDA University">
+            <img class="flag" src="https://flagcdn.com/w80/kh.png" alt="Cambodia">
+            </div>
+            </header>
+
+            <ul class="nav nav-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Active</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Action</a></li>
+          <li><a class="dropdown-item" href="#">Another action</a></li>
+          <li><a class="dropdown-item" href="#">Something else here</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#">Separated link</a></li>
+        </ul>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Link</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      </li>
+    </ul>
+          
+            <div class="slider" id="slider">
+              
+            <img class="slide active" src="https://lh3.googleusercontent.com/d/1mSFtMT6NrDb2BrRfJcrD7H8cUKPFsaOA" alt="Campus">
+            <img class="slide" src="https://lh3.googleusercontent.com/d/16QKisJn-EAYkwJro0mW2AjmhRVNdJt4K" alt="Classroom">
+            <img class="slide" src="https://lh3.googleusercontent.com/d/1yMgpIzWtsnaKcAOKRPwEfI7uevm_r1ZI" alt="Event">
+
+            <div class="dots" id="dots"></div>
+            </div>
+
+
+
+            <script>
+                const slides = document.querySelectorAll('.slide');
+                const dotsBox = document.getElementById('dots');
+                let current = 0, timer;
+
+                slides.forEach((_, i) => {
+                    const d = document.createElement('button');
+                    d.className = 'dot' + (i === 0 ? ' active' : '');
+                    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+                    d.onclick = () => { show(i); restart(); };
+                    dotsBox.appendChild(d);
+                });
+
+                function show(n) {
+                    slides[current].classList.remove('active');
+                    dotsBox.children[current].classList.remove('active');
+                    current = n;
+                    slides[current].classList.add('active');
+                    dotsBox.children[current].classList.add('active');
+                }
+                function restart() {
+                    clearInterval(timer);
+                    timer = setInterval(() => show((current + 1) % slides.length), 4000);
+                }
+                restart();
+            
+                
+         </script>
+            
+          <section class="services">
+            <h2>Our Services</h2>
+            <div class="svc-grid">
+              <a href="#library" class="svc-box">
+                <span class="photo"><img src="https://lh3.googleusercontent.com/d/1V8J1GOWYwPsSqvsmuA027LkIm0HBD9ju" alt="Library Service"></span>
+                <span class="bar">
+                  <i class="bi bi-book-half"></i>
+                  <span class="svc-title">Library Service</span>
+                </span>
+              </a>
+              <a href="#enroll" class="svc-box">
+                <span class="photo"><img src="https://lh3.googleusercontent.com/d/1Jek9NiZswT5F0xdgQhfw5FApqH0X8cv7" alt="Enrollment"></span>
+                <span class="bar">
+                  <i class="bi bi-person-lines-fill"></i>
+                  <span class="svc-title">Enrollment &amp; Registration</span>
+                </span>
+
+              </a>
+              <a href="#internet" class="svc-box">
+                <span class="photo"><img src="https://lh3.googleusercontent.com/d/1fJDaEqOs7wEttQXeFzBcs9IuuQFZjKoX" alt="Internet Access"></span>
+                <span class="bar">
+                  <i class="bi bi-wifi"></i>
+                  <span class="svc-title">Internet Access</span>
+                </span>
+              </a>
+              <a href="#support" class="svc-box">
+                <span class="photo"><img src="https://lh3.googleusercontent.com/d/1FsDS0Iq1Z0oglDeQIvBY9HrHSUecdA1j" alt="Academic Support"></span>
+                <span class="bar">
+                  <i class="bi bi-mortarboard-fill"></i>
+                  <span class="svc-title">Academic Support</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+
+      <h2 class="reg-title">Student Registration</h2>
+
+      <div class="reg-box">
+        <form class="row g-3">     
+          <div class="col-12">
+            <button class="btn-aub" type="submit">Please Kindly Sign Up Below</button>
+          </div>
+        </form>
+      </div>
+
+    <form class="row g-3 container my-4">
+      <div class="col-md-6">
+        <label for="validationServer01" class="form-label">First name</label>
+        <input type="text" class="form-control is-valid" id="validationServer01" value="give name" required>
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="validationServer02" class="form-label">Last name</label>
+        <input type="text" class="form-control is-valid" id="validationServer02" value="surname" required>
+        <div class="valid-feedback">Well done!</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="validationServerEmail" class="form-label">Email</label>
+        <input type="email" class="form-control is-invalid" id="validationServerEmail" aria-describedby="validationServerEmailFeedback" required>
+        <div id="validationServerEmailFeedback" class="invalid-feedback">
+          Please enter a valid email.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="validationServerPassword" class="form-label">Password</label>
+        <input type="password" class="form-control is-invalid" id="validationServerPassword" aria-describedby="validationServerPasswordFeedback" required>
+        <div id="validationServerPasswordFeedback" class="invalid-feedback">
+          Please enter a password.
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label for="validationServerUsername" class="form-label">Username</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text" id="inputGroupPrepend3">@</span>
+          <input type="text" class="form-control is-invalid" id="validationServerUsername" aria-describedby="inputGroupPrepend3 validationServerUsernameFeedback" required>
+          <div id="validationServerUsernameFeedback" class="invalid-feedback">
+            Please choose a username.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label for="validationServer03" class="form-label">City</label>
+        <input type="text" class="form-control is-invalid" id="validationServer03" aria-describedby="validationServer03Feedback" required>
+        <div id="validationServer03Feedback" class="invalid-feedback">
+          Please provide a valid city.
+        </div>
+      </div>
+
+      <div class="col-md-2">
+        <label for="validationServer04" class="form-label">State</label>
+        <select class="form-select is-invalid" id="validationServer04" aria-describedby="validationServer04Feedback" required>
+          <option selected disabled value="">Choose...</option>
+          <option>Phnom Penh</option>
+          <option>Kompong Cham</option>
+          <option>Siem Reap</option>
+          <option>Battambang</option>
+          <option>Kandal</option>
+          <option>Prey veng</option>
+          <option>Takaeo</option>
+          <option>Kampot</option>
+          <option>Kratie</option>
+          <option>Pursat</option>
+          <option>Kampong speu</option>
+          <option>Onther@._.@</option>
+        </select>
+        <div id="validationServer04Feedback" class="invalid-feedback">
+          Please select a valid state.
+        </div>
+      </div>
+
+      <div class="col-md-2">
+        <label for="validationServer05" class="form-label">Zip</label>
+        <input type="text" class="form-control is-invalid" id="validationServer05" aria-describedby="validationServer05Feedback" required>
+        <div id="validationServer05Feedback" class="invalid-feedback">
+          Please provide a valid zip.
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input is-invalid" type="checkbox" value="" id="invalidCheck3" aria-describedby="invalidCheck3Feedback" required>
+          <label class="form-check-label" for="invalidCheck3">
+            Agree to terms and conditions
+          </label>
+          <div id="invalidCheck3Feedback" class="invalid-feedback">
+            You must agree before submitting.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Submit form</button>
+      </div>
+    </form>
+
+
+
+  </body>
+</html>
